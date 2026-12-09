@@ -4,6 +4,6 @@ config:
   digitalocean:token:
     secure: AAABACjg0nhPk9pV8s2L7TmlKewdNsNKlzWhQCajhvuB8czHwt16PPDdkPQtK2YUBw+VzrIDT5VlkOfgw2m2ukJtLMQxS7YtVQqyZIblZlTGth4Iwi0bO8Qvl5sfXHqYazmWPXgUvA==
   powerdns:apiKey:
-    secure: AAABAP6zTCtha/GfOAbtzpAyyPhUlJeB2hzfg80390u4VLRrv340hZWgjWXrFnqoQ6dSgS7aa/lko3B2IEduvTUWxDa6eMvaV3ABX2etaEepmBI57zVj+PmqsOridmGb
+    secure: AAABAOjOPXAXgWXQjhsZfWCd5tIQZZ0Evn2PHEXMW6iIZ5xObQIGRvvTt1AtA4qopDQZDlrp09z+8a7FonbpUJACTVYaFLILSq0h+pH7oXRvTHs0uYdNd4Hh1ieWh1YbkKA=
   powerdns:serverUrl: https://beta.servfail.network/api/v1
   powerdns:serverId: poltergeist.ns.servfail.ax
