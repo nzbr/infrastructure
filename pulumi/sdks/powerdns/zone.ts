@@ -32,18 +32,13 @@ export class Zone extends pulumi.CustomResource {
         return obj['__pulumiType'] === Zone.__pulumiType;
     }
 
-    /**
-     * Zone kind, one of "Native", "Master", "Slave".
-     */
+    declare public readonly account: pulumi.Output<string | undefined>;
+    declare public readonly catalog: pulumi.Output<string | undefined>;
     declare public readonly kind: pulumi.Output<string>;
-    /**
-     * Name of the zone (e.g. "example.com.") MUST have a trailing dot.
-     */
+    declare public readonly masters: pulumi.Output<string[] | undefined>;
     declare public readonly name: pulumi.Output<string>;
-    /**
-     * The id of the server.
-     */
-    declare public readonly serverId: pulumi.Output<string>;
+    declare public readonly soaEditApi: pulumi.Output<string>;
+    declare public readonly zoneId: pulumi.Output<string>;
 
     /**
      * Create a Zone resource with the given unique name, arguments, and options.
@@ -58,20 +53,25 @@ export class Zone extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ZoneState | undefined;
+            resourceInputs["account"] = state?.account;
+            resourceInputs["catalog"] = state?.catalog;
             resourceInputs["kind"] = state?.kind;
+            resourceInputs["masters"] = state?.masters;
             resourceInputs["name"] = state?.name;
-            resourceInputs["serverId"] = state?.serverId;
+            resourceInputs["soaEditApi"] = state?.soaEditApi;
+            resourceInputs["zoneId"] = state?.zoneId;
         } else {
             const args = argsOrState as ZoneArgs | undefined;
             if (args?.kind === undefined && !opts.urn) {
                 throw new Error("Missing required property 'kind'");
             }
-            if (args?.serverId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'serverId'");
-            }
+            resourceInputs["account"] = args?.account;
+            resourceInputs["catalog"] = args?.catalog;
             resourceInputs["kind"] = args?.kind;
+            resourceInputs["masters"] = args?.masters;
             resourceInputs["name"] = args?.name;
-            resourceInputs["serverId"] = args?.serverId;
+            resourceInputs["soaEditApi"] = args?.soaEditApi;
+            resourceInputs["zoneId"] = args?.zoneId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Zone.__pulumiType, name, resourceInputs, opts, false /*dependency*/, utilities.getPackage());
@@ -82,34 +82,24 @@ export class Zone extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Zone resources.
  */
 export interface ZoneState {
-    /**
-     * Zone kind, one of "Native", "Master", "Slave".
-     */
+    account?: pulumi.Input<string>;
+    catalog?: pulumi.Input<string>;
     kind?: pulumi.Input<string>;
-    /**
-     * Name of the zone (e.g. "example.com.") MUST have a trailing dot.
-     */
+    masters?: pulumi.Input<pulumi.Input<string>[]>;
     name?: pulumi.Input<string>;
-    /**
-     * The id of the server.
-     */
-    serverId?: pulumi.Input<string>;
+    soaEditApi?: pulumi.Input<string>;
+    zoneId?: pulumi.Input<string>;
 }
 
 /**
  * The set of arguments for constructing a Zone resource.
  */
 export interface ZoneArgs {
-    /**
-     * Zone kind, one of "Native", "Master", "Slave".
-     */
+    account?: pulumi.Input<string>;
+    catalog?: pulumi.Input<string>;
     kind: pulumi.Input<string>;
-    /**
-     * Name of the zone (e.g. "example.com.") MUST have a trailing dot.
-     */
+    masters?: pulumi.Input<pulumi.Input<string>[]>;
     name?: pulumi.Input<string>;
-    /**
-     * The id of the server.
-     */
-    serverId: pulumi.Input<string>;
+    soaEditApi?: pulumi.Input<string>;
+    zoneId?: pulumi.Input<string>;
 }

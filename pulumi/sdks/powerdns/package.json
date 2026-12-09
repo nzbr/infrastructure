@@ -1,8 +1,8 @@
 {
     "name": "@pulumi/powerdns",
-    "version": "0.0.3",
+    "version": "2.5.0",
     "description": "A Pulumi provider dynamically bridged from powerdns.",
-    "repository": "https://github.com/gonzolino/terraform-provider-powerdns",
+    "repository": "https://github.com/mmianl/terraform-provider-powerdns",
     "main": "bin/index.js",
     "scripts": {
         "build": "tsc",
@@ -20,8 +20,8 @@
         "version": "0.11.0",
         "parameterization": {
             "name": "powerdns",
-            "version": "0.0.3",
-            "value": "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL2dvbnpvbGluby9wb3dlcmRucyIsInZlcnNpb24iOiIwLjAuMyJ9fQ=="
+            "version": "2.5.0",
+            "value": "eyJyZW1vdGUiOnsidXJsIjoicmVnaXN0cnkub3BlbnRvZnUub3JnL21taWFubC9wb3dlcmRucyIsInZlcnNpb24iOiIyLjUuMCJ9fQ=="
         }
     }
 }

@@ -2,13 +2,15 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export function getZone(args: GetZoneArgs, opts?: pulumi.InvokeOptions): Promise<GetZoneResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("powerdns:index/getZone:getZone", {
         "id": args.id,
-        "serverId": args.serverId,
+        "name": args.name,
     }, opts, utilities.getPackage());
 }
 
@@ -16,24 +18,27 @@ export function getZone(args: GetZoneArgs, opts?: pulumi.InvokeOptions): Promise
  * A collection of arguments for invoking getZone.
  */
 export interface GetZoneArgs {
-    id: string;
-    serverId: string;
+    id?: string;
+    name: string;
 }
 
 /**
  * A collection of values returned by getZone.
  */
 export interface GetZoneResult {
+    readonly account: string;
     readonly id: string;
     readonly kind: string;
+    readonly masters: string[];
     readonly name: string;
-    readonly serverId: string;
+    readonly records: outputs.GetZoneRecord[];
+    readonly soaEditApi: string;
 }
 export function getZoneOutput(args: GetZoneOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetZoneResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("powerdns:index/getZone:getZone", {
         "id": args.id,
-        "serverId": args.serverId,
+        "name": args.name,
     }, opts, utilities.getPackage());
 }
 
@@ -41,6 +46,6 @@ export function getZoneOutput(args: GetZoneOutputArgs, opts?: pulumi.InvokeOutpu
  * A collection of arguments for invoking getZone.
  */
 export interface GetZoneOutputArgs {
-    id: pulumi.Input<string>;
-    serverId: pulumi.Input<string>;
+    id?: pulumi.Input<string>;
+    name: pulumi.Input<string>;
 }

@@ -6,4 +6,4 @@ config:
   powerdns:apiKey:
     secure: AAABAP6zTCtha/GfOAbtzpAyyPhUlJeB2hzfg80390u4VLRrv340hZWgjWXrFnqoQ6dSgS7aa/lko3B2IEduvTUWxDa6eMvaV3ABX2etaEepmBI57zVj+PmqsOridmGb
   powerdns:serverUrl: https://beta.servfail.network/api/v1
-  infrastructure:powerdnsServerId: ns1.homecloud.lol
+  powerdns:serverId: ns1.homecloud.lol

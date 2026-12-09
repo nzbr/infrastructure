@@ -5,54 +5,140 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
-export { GetRecordsetArgs, GetRecordsetResult, GetRecordsetOutputArgs } from "./getRecordset";
-export const getRecordset: typeof import("./getRecordset").getRecordset = null as any;
-export const getRecordsetOutput: typeof import("./getRecordset").getRecordsetOutput = null as any;
-utilities.lazyLoad(exports, ["getRecordset","getRecordsetOutput"], () => require("./getRecordset"));
+export { GetRecordArgs, GetRecordResult, GetRecordOutputArgs } from "./getRecord";
+export const getRecord: typeof import("./getRecord").getRecord = null as any;
+export const getRecordOutput: typeof import("./getRecord").getRecordOutput = null as any;
+utilities.lazyLoad(exports, ["getRecord","getRecordOutput"], () => require("./getRecord"));
+
+export { GetRecordSoaArgs, GetRecordSoaResult, GetRecordSoaOutputArgs } from "./getRecordSoa";
+export const getRecordSoa: typeof import("./getRecordSoa").getRecordSoa = null as any;
+export const getRecordSoaOutput: typeof import("./getRecordSoa").getRecordSoaOutput = null as any;
+utilities.lazyLoad(exports, ["getRecordSoa","getRecordSoaOutput"], () => require("./getRecordSoa"));
+
+export { GetReverseZoneArgs, GetReverseZoneResult, GetReverseZoneOutputArgs } from "./getReverseZone";
+export const getReverseZone: typeof import("./getReverseZone").getReverseZone = null as any;
+export const getReverseZoneOutput: typeof import("./getReverseZone").getReverseZoneOutput = null as any;
+utilities.lazyLoad(exports, ["getReverseZone","getReverseZoneOutput"], () => require("./getReverseZone"));
 
 export { GetZoneArgs, GetZoneResult, GetZoneOutputArgs } from "./getZone";
 export const getZone: typeof import("./getZone").getZone = null as any;
 export const getZoneOutput: typeof import("./getZone").getZoneOutput = null as any;
 utilities.lazyLoad(exports, ["getZone","getZoneOutput"], () => require("./getZone"));
 
+export { GetZoneMetadataArgs, GetZoneMetadataResult, GetZoneMetadataOutputArgs } from "./getZoneMetadata";
+export const getZoneMetadata: typeof import("./getZoneMetadata").getZoneMetadata = null as any;
+export const getZoneMetadataOutput: typeof import("./getZoneMetadata").getZoneMetadataOutput = null as any;
+utilities.lazyLoad(exports, ["getZoneMetadata","getZoneMetadataOutput"], () => require("./getZoneMetadata"));
+
+export { GetZoneMetadataListArgs, GetZoneMetadataListResult, GetZoneMetadataListOutputArgs } from "./getZoneMetadataList";
+export const getZoneMetadataList: typeof import("./getZoneMetadataList").getZoneMetadataList = null as any;
+export const getZoneMetadataListOutput: typeof import("./getZoneMetadataList").getZoneMetadataListOutput = null as any;
+utilities.lazyLoad(exports, ["getZoneMetadataList","getZoneMetadataListOutput"], () => require("./getZoneMetadataList"));
+
+export { NetworkArgs, NetworkState } from "./network";
+export type Network = import("./network").Network;
+export const Network: typeof import("./network").Network = null as any;
+utilities.lazyLoad(exports, ["Network"], () => require("./network"));
+
 export { ProviderArgs } from "./provider";
 export type Provider = import("./provider").Provider;
 export const Provider: typeof import("./provider").Provider = null as any;
 utilities.lazyLoad(exports, ["Provider"], () => require("./provider"));
 
-export { RecordsetArgs, RecordsetState } from "./recordset";
-export type Recordset = import("./recordset").Recordset;
-export const Recordset: typeof import("./recordset").Recordset = null as any;
-utilities.lazyLoad(exports, ["Recordset"], () => require("./recordset"));
+export { PtrRecordArgs, PtrRecordState } from "./ptrRecord";
+export type PtrRecord = import("./ptrRecord").PtrRecord;
+export const PtrRecord: typeof import("./ptrRecord").PtrRecord = null as any;
+utilities.lazyLoad(exports, ["PtrRecord"], () => require("./ptrRecord"));
+
+export { RecordArgs, RecordState } from "./record";
+export type Record = import("./record").Record;
+export const Record: typeof import("./record").Record = null as any;
+utilities.lazyLoad(exports, ["Record"], () => require("./record"));
+
+export { RecordSoaArgs, RecordSoaState } from "./recordSoa";
+export type RecordSoa = import("./recordSoa").RecordSoa;
+export const RecordSoa: typeof import("./recordSoa").RecordSoa = null as any;
+utilities.lazyLoad(exports, ["RecordSoa"], () => require("./recordSoa"));
+
+export { RecursorConfigArgs, RecursorConfigState } from "./recursorConfig";
+export type RecursorConfig = import("./recursorConfig").RecursorConfig;
+export const RecursorConfig: typeof import("./recursorConfig").RecursorConfig = null as any;
+utilities.lazyLoad(exports, ["RecursorConfig"], () => require("./recursorConfig"));
+
+export { RecursorForwardZoneArgs, RecursorForwardZoneState } from "./recursorForwardZone";
+export type RecursorForwardZone = import("./recursorForwardZone").RecursorForwardZone;
+export const RecursorForwardZone: typeof import("./recursorForwardZone").RecursorForwardZone = null as any;
+utilities.lazyLoad(exports, ["RecursorForwardZone"], () => require("./recursorForwardZone"));
+
+export { ReverseZoneArgs, ReverseZoneState } from "./reverseZone";
+export type ReverseZone = import("./reverseZone").ReverseZone;
+export const ReverseZone: typeof import("./reverseZone").ReverseZone = null as any;
+utilities.lazyLoad(exports, ["ReverseZone"], () => require("./reverseZone"));
+
+export { ViewZoneAssociationArgs, ViewZoneAssociationState } from "./viewZoneAssociation";
+export type ViewZoneAssociation = import("./viewZoneAssociation").ViewZoneAssociation;
+export const ViewZoneAssociation: typeof import("./viewZoneAssociation").ViewZoneAssociation = null as any;
+utilities.lazyLoad(exports, ["ViewZoneAssociation"], () => require("./viewZoneAssociation"));
 
 export { ZoneArgs, ZoneState } from "./zone";
 export type Zone = import("./zone").Zone;
 export const Zone: typeof import("./zone").Zone = null as any;
 utilities.lazyLoad(exports, ["Zone"], () => require("./zone"));
 
+export { ZoneMetadataArgs, ZoneMetadataState } from "./zoneMetadata";
+export type ZoneMetadata = import("./zoneMetadata").ZoneMetadata;
+export const ZoneMetadata: typeof import("./zoneMetadata").ZoneMetadata = null as any;
+utilities.lazyLoad(exports, ["ZoneMetadata"], () => require("./zoneMetadata"));
+
 
 // Export sub-modules:
 import * as config from "./config";
+import * as types from "./types";
 
 export {
     config,
+    types,
 };
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "powerdns:index/recordset:Recordset":
-                return new Recordset(name, <any>undefined, { urn })
+            case "powerdns:index/network:Network":
+                return new Network(name, <any>undefined, { urn })
+            case "powerdns:index/ptrRecord:PtrRecord":
+                return new PtrRecord(name, <any>undefined, { urn })
+            case "powerdns:index/record:Record":
+                return new Record(name, <any>undefined, { urn })
+            case "powerdns:index/recordSoa:RecordSoa":
+                return new RecordSoa(name, <any>undefined, { urn })
+            case "powerdns:index/recursorConfig:RecursorConfig":
+                return new RecursorConfig(name, <any>undefined, { urn })
+            case "powerdns:index/recursorForwardZone:RecursorForwardZone":
+                return new RecursorForwardZone(name, <any>undefined, { urn })
+            case "powerdns:index/reverseZone:ReverseZone":
+                return new ReverseZone(name, <any>undefined, { urn })
+            case "powerdns:index/viewZoneAssociation:ViewZoneAssociation":
+                return new ViewZoneAssociation(name, <any>undefined, { urn })
             case "powerdns:index/zone:Zone":
                 return new Zone(name, <any>undefined, { urn })
+            case "powerdns:index/zoneMetadata:ZoneMetadata":
+                return new ZoneMetadata(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
-pulumi.runtime.registerResourceModule("powerdns", "index/recordset", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/network", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/ptrRecord", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/record", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/recordSoa", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/recursorConfig", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/recursorForwardZone", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/reverseZone", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/viewZoneAssociation", _module)
 pulumi.runtime.registerResourceModule("powerdns", "index/zone", _module)
+pulumi.runtime.registerResourceModule("powerdns", "index/zoneMetadata", _module)
 pulumi.runtime.registerResourcePackage("powerdns", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

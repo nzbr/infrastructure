@@ -1,16 +1,13 @@
-import {Config} from "@pulumi/pulumi";
 import type { DNSProviderImpl, RecordType } from "./index.ts";
-import {Recordset, Zone} from "@pulumi/powerdns";
+import {Record, Zone} from "@pulumi/powerdns";
 
 export const PowerDNS: DNSProviderImpl = (domain) => {
   // TODO: Make this overwriteable per domain if needed
-  const config = new Config();
-  const serverId = config.require("powerdnsServerId");
+  const zoneName = `${domain.name}.`;
 
   // At least for SERVFAIL, the Zone has to be created manually first
-  const zone = Zone.get(domain.name, domain.name, {
-    serverId,
-    name: domain.name,
+  const zone = Zone.get(domain.name, zoneName, {
+    name: zoneName,
   }, {
     parent: domain,
   });
@@ -32,9 +29,8 @@ export const PowerDNS: DNSProviderImpl = (domain) => {
         );
       }
 
-      new Recordset(resourceName, {
-        serverId,
-        zoneId: zone.id,
+      new Record(resourceName, {
+        zone: zoneName,
         type,
         name: recordName,
         records,
@@ -42,6 +38,7 @@ export const PowerDNS: DNSProviderImpl = (domain) => {
       }, {
         parent: zone,
         dependsOn: [zone],
+        aliases: [{type: "powerdns:index/recordset:Recordset"}],
       });
     });
   });

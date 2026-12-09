@@ -8,7 +8,7 @@ declare var exports: any;
 const __config = new pulumi.Config("powerdns");
 
 /**
- * PowerDNS API key for authentication. Can be set via environment variable `POWERDNS_API_KEY`.
+ * REST API authentication API key. Can also be set via PDNS_API_KEY.
  */
 export declare const apiKey: string | undefined;
 Object.defineProperty(exports, "apiKey", {
@@ -19,7 +19,106 @@ Object.defineProperty(exports, "apiKey", {
 });
 
 /**
- * PowerDNS server URL. Can be set via environment variable `POWERDNS_SERVER_URL`.
+ * Content or path of a Root CA to verify the server certificate. Also via PDNS_CACERT.
+ */
+export declare const caCertificate: string | undefined;
+Object.defineProperty(exports, "caCertificate", {
+    get() {
+        return __config.get("caCertificate");
+    },
+    enumerable: true,
+});
+
+/**
+ * Cache memory size in MB. Also via PDNS_CACHE_MEM_SIZE.
+ */
+export declare const cacheMemSize: string | undefined;
+Object.defineProperty(exports, "cacheMemSize", {
+    get() {
+        return __config.get("cacheMemSize");
+    },
+    enumerable: true,
+});
+
+/**
+ * Enable caching of REST API requests. Also via PDNS_CACHE_REQUESTS.
+ */
+export declare const cacheRequests: boolean | undefined;
+Object.defineProperty(exports, "cacheRequests", {
+    get() {
+        return __config.getObject<boolean>("cacheRequests");
+    },
+    enumerable: true,
+});
+
+/**
+ * Cache TTL in seconds. Also via PDNS_CACHE_TTL.
+ */
+export declare const cacheTtl: number | undefined;
+Object.defineProperty(exports, "cacheTtl", {
+    get() {
+        return __config.getObject<number>("cacheTtl");
+    },
+    enumerable: true,
+});
+
+/**
+ * REST API authentication client certificate file path (.crt). Can also be set via PDNS_CLIENT_CERT_FILE.
+ */
+export declare const clientCertFile: string | undefined;
+Object.defineProperty(exports, "clientCertFile", {
+    get() {
+        return __config.get("clientCertFile");
+    },
+    enumerable: true,
+});
+
+/**
+ * REST API authentication client certificate key file path (.key). Can also be set via PDNS_CLIENT_CERT_KEY_FILE.
+ */
+export declare const clientCertKeyFile: string | undefined;
+Object.defineProperty(exports, "clientCertKeyFile", {
+    get() {
+        return __config.get("clientCertKeyFile");
+    },
+    enumerable: true,
+});
+
+/**
+ * Disable verification of the PowerDNS server's TLS certificate. Also via PDNS_INSECURE_HTTPS.
+ */
+export declare const insecureHttps: boolean | undefined;
+Object.defineProperty(exports, "insecureHttps", {
+    get() {
+        return __config.getObject<boolean>("insecureHttps");
+    },
+    enumerable: true,
+});
+
+/**
+ * Base URL of the PowerDNS recursor server. Also via PDNS_RECURSOR_SERVER_URL.
+ */
+export declare const recursorServerUrl: string | undefined;
+Object.defineProperty(exports, "recursorServerUrl", {
+    get() {
+        return __config.get("recursorServerUrl");
+    },
+    enumerable: true,
+});
+
+/**
+ * ID of the PowerDNS Authoritative Server to manage. Can also be set via PDNS_SERVER_ID.
+ */
+export declare const serverId: string | undefined;
+Object.defineProperty(exports, "serverId", {
+    get() {
+        return __config.get("serverId");
+    },
+    enumerable: true,
+});
+
+/**
+ * Base URL of the PowerDNS server (e.g., https://pdns.example.com). Can also be set via PDNS_SERVER_URL.
  */
 export declare const serverUrl: string | undefined;
 Object.defineProperty(exports, "serverUrl", {

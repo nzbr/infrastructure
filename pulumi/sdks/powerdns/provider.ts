@@ -26,11 +26,35 @@ export class Provider extends pulumi.ProviderResource {
     }
 
     /**
-     * PowerDNS API key for authentication. Can be set via environment variable `POWERDNS_API_KEY`.
+     * REST API authentication API key. Can also be set via PDNS_API_KEY.
      */
     declare public readonly apiKey: pulumi.Output<string | undefined>;
     /**
-     * PowerDNS server URL. Can be set via environment variable `POWERDNS_SERVER_URL`.
+     * Content or path of a Root CA to verify the server certificate. Also via PDNS_CACERT.
+     */
+    declare public readonly caCertificate: pulumi.Output<string | undefined>;
+    /**
+     * Cache memory size in MB. Also via PDNS_CACHE_MEM_SIZE.
+     */
+    declare public readonly cacheMemSize: pulumi.Output<string | undefined>;
+    /**
+     * REST API authentication client certificate file path (.crt). Can also be set via PDNS_CLIENT_CERT_FILE.
+     */
+    declare public readonly clientCertFile: pulumi.Output<string | undefined>;
+    /**
+     * REST API authentication client certificate key file path (.key). Can also be set via PDNS_CLIENT_CERT_KEY_FILE.
+     */
+    declare public readonly clientCertKeyFile: pulumi.Output<string | undefined>;
+    /**
+     * Base URL of the PowerDNS recursor server. Also via PDNS_RECURSOR_SERVER_URL.
+     */
+    declare public readonly recursorServerUrl: pulumi.Output<string | undefined>;
+    /**
+     * ID of the PowerDNS Authoritative Server to manage. Can also be set via PDNS_SERVER_ID.
+     */
+    declare public readonly serverId: pulumi.Output<string | undefined>;
+    /**
+     * Base URL of the PowerDNS server (e.g., https://pdns.example.com). Can also be set via PDNS_SERVER_URL.
      */
     declare public readonly serverUrl: pulumi.Output<string | undefined>;
 
@@ -46,6 +70,15 @@ export class Provider extends pulumi.ProviderResource {
         opts = opts || {};
         {
             resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
+            resourceInputs["caCertificate"] = args?.caCertificate;
+            resourceInputs["cacheMemSize"] = args?.cacheMemSize;
+            resourceInputs["cacheRequests"] = pulumi.output(args?.cacheRequests).apply(JSON.stringify);
+            resourceInputs["cacheTtl"] = pulumi.output(args?.cacheTtl).apply(JSON.stringify);
+            resourceInputs["clientCertFile"] = args?.clientCertFile;
+            resourceInputs["clientCertKeyFile"] = args?.clientCertKeyFile;
+            resourceInputs["insecureHttps"] = pulumi.output(args?.insecureHttps).apply(JSON.stringify);
+            resourceInputs["recursorServerUrl"] = args?.recursorServerUrl;
+            resourceInputs["serverId"] = args?.serverId;
             resourceInputs["serverUrl"] = args?.serverUrl;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -60,11 +93,47 @@ export class Provider extends pulumi.ProviderResource {
  */
 export interface ProviderArgs {
     /**
-     * PowerDNS API key for authentication. Can be set via environment variable `POWERDNS_API_KEY`.
+     * REST API authentication API key. Can also be set via PDNS_API_KEY.
      */
     apiKey?: pulumi.Input<string>;
     /**
-     * PowerDNS server URL. Can be set via environment variable `POWERDNS_SERVER_URL`.
+     * Content or path of a Root CA to verify the server certificate. Also via PDNS_CACERT.
+     */
+    caCertificate?: pulumi.Input<string>;
+    /**
+     * Cache memory size in MB. Also via PDNS_CACHE_MEM_SIZE.
+     */
+    cacheMemSize?: pulumi.Input<string>;
+    /**
+     * Enable caching of REST API requests. Also via PDNS_CACHE_REQUESTS.
+     */
+    cacheRequests?: pulumi.Input<boolean>;
+    /**
+     * Cache TTL in seconds. Also via PDNS_CACHE_TTL.
+     */
+    cacheTtl?: pulumi.Input<number>;
+    /**
+     * REST API authentication client certificate file path (.crt). Can also be set via PDNS_CLIENT_CERT_FILE.
+     */
+    clientCertFile?: pulumi.Input<string>;
+    /**
+     * REST API authentication client certificate key file path (.key). Can also be set via PDNS_CLIENT_CERT_KEY_FILE.
+     */
+    clientCertKeyFile?: pulumi.Input<string>;
+    /**
+     * Disable verification of the PowerDNS server's TLS certificate. Also via PDNS_INSECURE_HTTPS.
+     */
+    insecureHttps?: pulumi.Input<boolean>;
+    /**
+     * Base URL of the PowerDNS recursor server. Also via PDNS_RECURSOR_SERVER_URL.
+     */
+    recursorServerUrl?: pulumi.Input<string>;
+    /**
+     * ID of the PowerDNS Authoritative Server to manage. Can also be set via PDNS_SERVER_ID.
+     */
+    serverId?: pulumi.Input<string>;
+    /**
+     * Base URL of the PowerDNS server (e.g., https://pdns.example.com). Can also be set via PDNS_SERVER_URL.
      */
     serverUrl?: pulumi.Input<string>;
 }
